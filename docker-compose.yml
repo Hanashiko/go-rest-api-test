@@ -1,0 +1,22 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: rest_api_go_mysql
+    restart: always
+    ports:
+      - "127.0.0.1:3309:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: pj4FH9x7ZmmiTMC466
+      MYSQL_DATABASE: rest_api_db
+      MYSQL_USER: rest_api_user
+      MYSQL_PASSWORD: Bpew3btcU78X0EqkFG
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - mysql_network
+
+volumes:
+  mysql_data:
+
+networks:
+  mysql_network:
